@@ -1,3 +1,47 @@
+# 3.2.2 (Jonchée)
+
+### Release date 2026/12/10
+
+**Features**
+
+- **AI disclosure**. While the respondent is a bot, the conversation footer shows "You're chatting with an AI" (EU AI Act compliance).
+- **Unread messages**.
+  - The chat button badge shows how many respondent messages arrived while the chatbox was closed.
+  - When the chatbox opens, a divider sits above the first unread message, and the conversation scrolls to it.
+
+**Bug fixes**
+
+- Fix a crash at the first use of the SDK when the device language has a three-letter code, such as Filipino (`fil`), Hawaiian (`haw`) or Cantonese (`yue`).
+- Fix two conversations being created, and `onOngoingConversationUpdated` being called twice, when the visitor sent two messages in a row before the first conversation was created.
+- Fix the error screen shown after a logout or a chatbox close while the connection was still opening.
+- Fix `onNewMessageReceived` being called again for old messages each time the SDK joined a conversation.
+- Fix multiple visitor messages sent in a quick row, sometimes being received in a different order.
+
+**Dependencies**
+
+*The SDK now requires Android Gradle Plugin 9.1 or newer (it was 8.12) and Kotlin 2.3 or newer (it was 2.2) in your app. See UPGRADING.md.*
+
+- Gradle `9.7.1` > `9.9.3`
+- Android Gradle Plugin `9.3.2` > `9.5.3`
+- Kotlin `2.3.21` > `2.4.21`
+- Compose BOM `2026.06.01` > `2026.09.00` (Compose `1.11.4` > `1.12.1`)
+- AndroidX Core `1.18.0` > `1.19.1`
+- AndroidX Lifecycle `2.10.0` > `2.11.1`
+- AndroidX Navigation `2.10.0` > `2.10.2`
+- AndroidX Emoji2 `1.6.0` > `1.7.0`
+- Apollo `5.1.0` > `5.2.0`
+- OkHttp `5.5.0` > `5.5.1`
+- Gson `2.14.0` > `2.15.0`
+- Play Services Basement `18.11.0` > `18.12.1`
+- Compose Markdown `0.7.2` > `0.7.3`
+- Coil `3.4.0` > `3.6.3`
+- Glide `5.0.9` > `5.0.10`
+- Haze `1.7.2` > `1.7.3`
+- TouchImageView `3.7.2` > `3.7.3`
+- Firebase BOM `35.2.0` > `35.3.0`
+
+- The SDK no longer brings Smack's OpenPGP module (`smack-openpgp`) into your app, nor what it pulled in: PGPainless `0.1.0` and Bouncy Castle `1.65` (`bcprov-jdk15on`, `bcpg-jdk15on`), which carry known vulnerabilities such as CVE-2020-28052. The SDK never used OpenPGP. If your app uses Bouncy Castle itself, declare it as a direct dependency.
+
 # 3.2.1 (Jonchée)
 
 ### Release date 2026/09/10

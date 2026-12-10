@@ -1,3 +1,9 @@
+## 3.2.1 > 3.2.2
+
+- **Android Gradle Plugin 9.1 or newer is now required** in your app (previously 8.12). Compose 1.12 and AndroidX Core 1.19, which the SDK uses, declare this minimum, and Gradle enforces it on your build. React Native 0.87 and later already ship AGP 9.2.1. On React Native 0.86 or older, upgrade React Native first.
+- **Kotlin 2.3 or newer is now required** in your app (previously 2.2). The SDK is built with Kotlin 2.4, and a Kotlin compiler cannot read the metadata of a standard library more than one minor version ahead of it. React Native 0.89 ships Kotlin 2.3.21. On React Native 0.88 or older, upgrade React Native first, or set `kotlinVersion` to 2.3 or newer in your root `build.gradle`.
+- Unchanged: compileSdk 37, minSdk 24, Java 17.
+
 ## 3.2.0 > 3.2.1
 
 *Nothing to report*
